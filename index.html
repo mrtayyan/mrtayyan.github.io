@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fonko — Finansal Özgürlüğünün Anahtarı</title>
+  <meta name="description" content="Fonko ile gelirlerini, giderlerini, borçlarını ve hedeflerini tek ekranda yönet. Gelecek Projeksiyonla önünü gör, finansal özgürlüğüne kalan günleri izle.">
+  <meta name="keywords" content="fonko, bütçe yönetimi, finansal özgürlük, gelir gider takibi, borç yönetimi, finansal hedefler, net varlık">
+  <meta property="og:title" content="Fonko — Finansal Özgürlüğünün Anahtarı">
+  <meta property="og:description" content="Gelirlerini, giderlerini, borçlarını ve hedeflerini tek ekranda yönet.">
+  <meta property="og:image" content="images/fonko_logo.png">
+  <link rel="icon" href="images/fonko_logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== DESIGN TOKENS ========== */
+    :root {
+      --bg:        #070e0c;
+      --bg2:       #0b1a16;
+      --bg3:       #0f2219;
+      --surface:   #122319;
+      --surface2:  #172c20;
+      --border:    rgba(44,210,130,0.10);
+      --teal:      #1aab76;
+      --teal-b:    #14c97e;
+      --teal-glow: rgba(26,171,118,0.28);
+      --gold:      #f5be42;
+      --gold-glow: rgba(245,190,66,0.22);
+      --cream:     #e8f0ec;
+      --muted:     rgba(232,240,236,0.55);
+      --radius-xl: 32px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --font: 'Inter', -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========== NOISE OVERLAY ========== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* ========== NAV ========== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      background: rgba(7,14,12,0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--surface2);
+      padding: 4px;
+      object-fit: contain;
+    }
+    .nav-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--cream);
+      letter-spacing: -0.02em;
+    }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 50px;
+      padding: 10px 22px;
+      text-decoration: none;
+      transition: all 0.22s ease;
+      box-shadow: 0 0 24px var(--teal-glow);
+    }
+    .nav-cta:hover {
+      background: var(--teal-b);
+      box-shadow: 0 0 36px var(--teal-glow), 0 4px 16px rgba(0,0,0,0.4);
+      transform: translateY(-1px);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Background radial glows */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%; left: -15%;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(26,171,118,0.14) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -5%; right: -10%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(245,190,66,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* LEFT SIDE */
+    .hero-left { display: flex; flex-direction: column; gap: 32px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(26,171,118,0.12);
+      border: 1px solid rgba(26,171,118,0.3);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teal-b);
+      width: fit-content;
+      animation: fadeSlideUp 0.6s ease forwards;
+    }
+    .hero-badge::before { content: '★'; font-size: 12px; }
+
+    .hero-title {
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--cream);
+      animation: fadeSlideUp 0.7s ease 0.1s both;
+    }
+    .hero-title .accent {
+      background: linear-gradient(135deg, var(--teal-b) 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--muted);
+      animation: fadeSlideUp 0.7s ease 0.2s both;
+    }
+
+    /* Feature list */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 20px;
+      animation: fadeSlideUp 0.7s ease 0.3s both;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(232,240,236,0.82);
+      padding: 5px 0;
+    }
+    .feature-item .check {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(26,171,118,0.18);
+      border: 1.5px solid rgba(26,171,118,0.45);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 10px;
+      color: var(--teal-b);
+    }
+
+    /* CTA buttons */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      animation: fadeSlideUp 0.7s ease 0.4s both;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--teal) 0%, #0e9e65 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      border-radius: 50px;
+      padding: 16px 32px;
+      text-decoration: none;
+      box-shadow: 0 0 40px var(--teal-glow), 0 8px 24px rgba(0,0,0,0.35);
+      transition: all 0.22s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 60px rgba(26,171,118,0.45), 0 12px 32px rgba(0,0,0,0.4);
+    }
+    .btn-primary svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* RIGHT SIDE — Phone Mockup */
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeSlideUp 0.7s ease 0.2s both;
+    }
+
+    .phone-mockup-wrap {
+      position: relative;
+      width: 320px;
+    }
+
+    /* Glow behind phone */
+    .phone-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 340px; height: 560px;
+      background: radial-gradient(ellipse at center, rgba(26,171,118,0.22) 0%, transparent 70%);
+      pointer-events: none;
+      filter: blur(30px);
+      z-index: 0;
+    }
+
+    .phone-frame {
+      position: relative;
+      z-index: 1;
+      width: 280px;
+      margin: 0 auto;
+      background: #0a0a0c;
+      border-radius: 48px;
+      padding: 14px;
+      box-shadow:
+        inset 0 2px 0 rgba(255,255,255,0.22),
+        inset 0 -2px 6px rgba(0,0,0,0.7),
+        inset 1.5px 0 0 rgba(255,255,255,0.08),
+        inset -1.5px 0 0 rgba(0,0,0,0.45),
+        0 50px 80px -20px rgba(0,0,0,0.85),
+        0 20px 40px -10px rgba(0,0,0,0.6),
+        0 0 0 1.5px rgba(255,255,255,0.08);
+      animation: phoneFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes phoneFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Side buttons */
+    .side-btn { position: absolute; background: linear-gradient(90deg,#111,#3a3a40); border-radius: 2px 0 0 2px; }
+    .side-vol-up  { left: -3px; top: 22%; width: 3px; height: 9%; }
+    .side-vol-dn  { left: -3px; top: 33%; width: 3px; height: 9%; }
+    .side-mute    { left: -3px; top: 17%; width: 3px; height: 5%; }
+    .side-power   { right: -3px; top: 25%; width: 3px; height: 13%; border-radius: 0 2px 2px 0; background: linear-gradient(270deg,#111,#3a3a40); }
+
+    /* Dynamic island */
+    .dynamic-island {
+      position: absolute;
+      top: 14px; left: 50%;
+      transform: translateX(-50%);
+      width: 100px; height: 30px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 5;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.1);
+    }
+
+    .phone-screen {
+      width: 100%;
+      aspect-ratio: 9/19.5;
+      border-radius: 38px;
+      overflow: hidden;
+      position: relative;
+      background: #0c1f1a;
+    }
+
+    /* Screen glare */
+    .phone-screen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(128deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 18%, transparent 36%),
+                  linear-gradient(-42deg, rgba(255,255,255,0.06) 0%, transparent 22%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .screen-img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .screen-img.active { opacity: 1; }
+
+    /* Dots indicator */
+    .screen-dots {
+      position: absolute;
+      bottom: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+    .screen-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(232,240,236,0.25);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .screen-dot.active {
+      background: var(--teal-b);
+      width: 24px;
+      border-radius: 3px;
+    }
+
+    /* Floating badges on phone */
+    .phone-badge {
+      position: absolute;
+      background: rgba(11,26,22,0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(26,171,118,0.22);
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .badge-left {
+      left: -90px;
+      top: 22%;
+      animation: badgeFloat 5s ease-in-out infinite;
+    }
+    .badge-right {
+      right: -85px;
+      bottom: 30%;
+      animation: badgeFloat 5s ease-in-out infinite reverse;
+    }
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .badge-icon { font-size: 22px; }
+    .badge-text-wrap { display: flex; flex-direction: column; gap: 1px; }
+    .badge-value { font-size: 14px; font-weight: 800; color: var(--teal-b); }
+    .badge-lbl { font-size: 10px; color: var(--muted); font-weight: 500; }
+
+    /* ========== SECTION: FEATURES ========== */
+    .section {
+      padding: 100px 5%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal-b);
+      margin-bottom: 16px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--teal-b);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.65;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--teal-glow) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .feature-card:hover {
+      border-color: rgba(26,171,118,0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 60px rgba(26,171,118,0.08);
+    }
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      width: 56px; height: 56px;
+      border-radius: 18px;
+      background: rgba(26,171,118,0.14);
+      border: 1px solid rgba(26,171,118,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 24px;
+      transition: transform 0.3s;
+    }
+    .feature-card:hover .feature-icon { transform: scale(1.08) rotate(-4deg); }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* ========== WHY FONKO ========== */
+    .why-section {
+      background: linear-gradient(180deg, transparent 0%, rgba(26,171,118,0.04) 50%, transparent 100%);
+      padding: 100px 5%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .why-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .why-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 22px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: all 0.25s;
+    }
+    .why-item:hover {
+      border-color: rgba(26,171,118,0.3);
+      background: var(--surface2);
+    }
+    .why-num {
+      min-width: 36px; height: 36px;
+      background: rgba(26,171,118,0.14);
+      border: 1.5px solid rgba(26,171,118,0.35);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--teal-b);
+    }
+    .why-item-text h4 {
+      font-size: 16px; font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .why-item-text p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Stats visual */
+    .why-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .why-visual-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--teal-b);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stat-row-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .stat-row-pct { color: var(--teal-b); }
+    .stat-bar-track {
+      height: 8px;
+      background: rgba(232,240,236,0.08);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .stat-bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--teal-b) 100%);
+      animation: barGrow 1.5s ease forwards;
+      transform-origin: left;
+    }
+    @keyframes barGrow {
+      from { width: 0 !important; }
+    }
+
+    .big-numbers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .big-num { display: flex; flex-direction: column; gap: 4px; }
+    .big-num-val { font-size: 28px; font-weight: 900; color: var(--gold); letter-spacing: -0.04em; }
+    .big-num-lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    /* ========== CTA SECTION ========== */
+    .cta-section {
+      padding: 120px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse at center, rgba(26,171,118,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(ellipse at center, rgba(245,190,66,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-inner { position: relative; z-index: 1; }
+
+    .cta-title {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+    .cta-title span {
+      background: linear-gradient(135deg, var(--teal-b) 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cta-desc {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 48px;
+      line-height: 1.6;
+    }
+    .cta-btn-wrap {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 5% 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .footer-logo {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: var(--surface2);
+      padding: 4px;
+      object-fit: contain;
+    }
+    .footer-brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .footer-tagline {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .footer-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: var(--cream);
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.22s;
+    }
+    .footer-play-btn:hover {
+      border-color: rgba(26,171,118,0.4);
+      background: rgba(26,171,118,0.08);
+      transform: translateY(-1px);
+    }
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-b);
+      margin-bottom: 20px;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      list-style: none;
+    }
+    .footer-links li a {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links li a:hover { color: var(--cream); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 48px auto 0;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ========== DIVIDER ========== */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border) 30%, var(--border) 70%, transparent);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-right { order: -1; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .phone-mockup-wrap { width: 240px; }
+      .phone-frame { width: 220px; }
+      .badge-left, .badge-right { display: none; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 4%; }
+      .nav-cta span { display: none; }
+      .section, .why-section, .cta-section { padding: 70px 5%; }
+      .feature-card { padding: 28px 24px; }
+    }
+
+    /* ========== SCROLLBAR ========== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-brand" href="#">
+      <img src="images/fonko_logo.png" alt="Fonko Logo" class="nav-logo">
+      <span class="nav-name">Fonko</span>
+    </a>
+    <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.fonko.fonko" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M3.18 23.76c.33.18.72.2 1.08.05L15.9 12 4.26.19C3.9.04 3.51.06 3.18.24 2.56.57 2.25 1.25 2.25 2v19.76c0 .75.31 1.43.93 1.76zM17.32 10.63 5.9 4.07l9.31 9.31-2.1 2.1 4.21-4.85zM19.75 11l-2.27-1.31-2.43 2.79 2.43 2.79 2.3-1.33c.66-.38.66-1.56-.03-1.94zM5.9 19.93l11.42-6.56-2.21-2.21L5.9 19.93z"/></svg>
+      <span>Google Play'den İndir</span>
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+
+      <!-- Left -->
+      <div class="hero-left">
+        <div class="hero-badge">Google Play'de Fonko</div>
+
+        <h1 class="hero-title">
+          Finansal Özgürlüğüne<br>
+          Giden <span class="accent">Yol</span>
+        </h1>
+
+        <p class="hero-desc">
+          Gelirlerini, giderlerini, borçlarını ve hedeflerini <strong>tek ekranda</strong> yönet.
+          Gelecek Projeksiyonla önünü gör ve finansal özgürlüğüne kalan günleri her an izle.
+          Akıllı bildirimler ile her adımdan haberin olur.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-item"><span class="check">✓</span>Gelir &amp; Gider Takibi</div>
+          <div class="feature-item"><span class="check">✓</span>Borç Yönetimi</div>
+          <div class="feature-item"><span class="check">✓</span>Finansal Hedefler</div>
+          <div class="feature-item"><span class="check">✓</span>Net Varlık Takibi</div>
+          <div class="feature-item"><span class="check">✓</span>Kredi Takibi</div>
+          <div class="feature-item"><span class="check">✓</span>Kredi Kartı Takibi</div>
+          <div class="feature-item"><span class="check">✓</span>Yemek Kartı Takibi</div>
+          <div class="feature-item"><span class="check">✓</span>Gelecek Projeksiyon</div>
+          <div class="feature-item"><span class="check">✓</span>Finansal Özgürlük</div>
+          <div class="feature-item"><span class="check">✓</span>Aylık Rapor</div>
+          <div class="feature-item"><span class="check">✓</span>Takvim Görünümü</div>
+          <div class="feature-item"><span class="check">✓</span>Akıllı Bildirim</div>
+          <div class="feature-item"><span class="check">✓</span>Günde 1 dakika yeterli</div>
+          <div class="feature-item"><span class="check">✓</span>18 Dil Desteği</div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.fonko.fonko" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.33.18.72.2 1.08.05L15.9 12 4.26.19C3.9.04 3.51.06 3.18.24 2.56.57 2.25 1.25 2.25 2v19.76c0 .75.31 1.43.93 1.76zM17.32 10.63 5.9 4.07l9.31 9.31-2.1 2.1 4.21-4.85zM19.75 11l-2.27-1.31-2.43 2.79 2.43 2.79 2.3-1.33c.66-.38.66-1.56-.03-1.94zM5.9 19.93l11.42-6.56-2.21-2.21L5.9 19.93z"/></svg>
+            Google Play'den İndir
+          </a>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value">4.8 ★</span>
+              <span class="stat-label">Uygulama Puanı</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">18 Dil</span>
+              <span class="stat-label">Tam Destek</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Phone Mockup -->
+      <div class="hero-right">
+        <div class="phone-mockup-wrap">
+          <div class="phone-glow"></div>
+
+          <!-- Floating badges -->
+          <div class="phone-badge badge-left">
+            <span class="badge-icon">💰</span>
+            <div class="badge-text-wrap">
+              <span class="badge-value">+₺1.633</span>
+              <span class="badge-lbl">Aylık Tasarruf</span>
+            </div>
+          </div>
+
+          <div class="phone-badge badge-right">
+            <span class="badge-icon">🎯</span>
+            <div class="badge-text-wrap">
+              <span class="badge-value">%9.9</span>
+              <span class="badge-lbl">FIRE Hedefi</span>
+            </div>
+          </div>
+
+          <div class="phone-frame">
+            <div class="side-btn side-mute"></div>
+            <div class="side-btn side-vol-up"></div>
+            <div class="side-btn side-vol-dn"></div>
+            <div class="side-btn side-power"></div>
+            <div class="dynamic-island"></div>
+            <div class="phone-screen" id="phoneScreen">
+              <img src="images/Screenshot_2026-07-28-15-23-00-094_com.fonko.fonko.jpg" class="screen-img active" alt="Fonko Ana Ekran">
+              <img src="images/Screenshot_2026-07-28-15-23-12-561_com.fonko.fonko.jpg" class="screen-img" alt="Fonko Takvim">
+              <img src="images/Screenshot_2026-07-28-15-23-30-717_com.fonko.fonko.jpg" class="screen-img" alt="Fonko Detay">
+              <img src="images/Screenshot_2026-07-28-15-23-52-651_com.fonko.fonko.jpg" class="screen-img" alt="Fonko İstatistik">
+              <img src="images/Screenshot_2026-07-28-15-26-05-755_com.fonko.fonko.jpg" class="screen-img" alt="Fonko Yatırımlar">
+              <img src="images/Screenshot_2026-07-28-15-26-25-123_com.fonko.fonko.jpg" class="screen-img" alt="Fonko Hedefler">
+              <img src="images/Screenshot_2026-07-28-15-26-53-688_com.fonko.fonko.jpg" class="screen-img" alt="Fonko Borç">
+              <img src="images/Screenshot_2026-07-28-15-28-27-710_com.fonko.fonko.jpg" class="screen-img" alt="Fonko Finansal Analiz">
+            </div>
+          </div>
+
+          <div class="screen-dots" id="screenDots"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <div class="divider"></div>
+  <section class="section" id="features">
+    <div style="max-width:1200px; margin:0 auto;">
+      <div class="reveal">
+        <div class="section-label">Neler Yapabilirsin</div>
+        <h2 class="section-title">Her Şey Tek Ekranda</h2>
+        <p class="section-desc">Paranın nereye gittiğini anında gör. Geleceğini planla ve finansal özgürlüğüne ulaş.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">💸</div>
+          <h3>Gelir & Gider Takibi</h3>
+          <p>Paranın nereye gittiğini anında gör. Kategori bazlı detaylı analiz ve aylık raporlarla harcamalarını tam olarak kontrol et.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🏦</div>
+          <h3>Borç Yönetimi</h3>
+          <p>Tüm borçlarını tek merkezden takip et. Kredi, kredi kartı ve yemek kartlarını ayrı ayrı izle, hiçbir ödemeyi kaçırma.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🎯</div>
+          <h3>Finansal Hedefler</h3>
+          <p>Ev, araba veya yatırım hedeflerini planla. İlerleme çubukları ve tahmini süre ile motivasyonunu canlı tut.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">📊</div>
+          <h3>Net Varlık Analizi</h3>
+          <p>Gerçek finansal durumunu tek rakamla gör. Net varlık grafiğinle zaman içindeki büyümeni izle.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔮</div>
+          <h3>Gelecek Projeksiyon</h3>
+          <p>Mevcut alışkanlıklarınla seni nereye götürdüğünü gör. Finansal özgürlüğüne kalan gün sayısını her an takip et.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">📅</div>
+          <h3>Takvim Görünümü</h3>
+          <p>Tek bakışta tüm ay işlemlerini görmek için takvim görünümünü kullan. Her günün bakiyesini anında öğren.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔔</div>
+          <h3>Akıllı Bildirimler</h3>
+          <p>Hiçbir ödemeyi kaçırma. Akıllı bildirim sistemi ödeme tarihlerini ve finansal hedefleri sana hatırlatır.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">📈</div>
+          <h3>Aylık Rapor</h3>
+          <p>Hiçbir detayı kaçırmamak için kapsamlı aylık raporlar. Tasarruf oranı, en büyük gider kategorileri ve daha fazlası.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY FONKO -->
+  <div class="divider"></div>
+  <section class="why-section" id="why">
+    <div class="why-grid">
+      <div>
+        <div class="reveal">
+          <div class="section-label">Neden Fonko?</div>
+          <h2 class="section-title">Sadece Bir Uygulama Değil</h2>
+          <p class="section-desc">Finansal özgürlüğüne giden yolda yanında olan akıllı asistanın.</p>
+        </div>
+        <div class="why-items">
+          <div class="why-item reveal">
+            <div class="why-num">🌍</div>
+            <div class="why-item-text">
+              <h4>Türkçe dahil 18 dil</h4>
+              <p>Dil engeli yok. Kendi dilinizde tam destek ile finansal takip yapın.</p>
+            </div>
+          </div>
+          <div class="why-item reveal">
+            <div class="why-num">⚡</div>
+            <div class="why-item-text">
+              <h4>Hızlı Kullanım</h4>
+              <p>Günde 1 dakika ayırarak finansal hayatınızın kontrolünü ele alın. Karmaşık menüler yok.</p>
+            </div>
+          </div>
+          <div class="why-item reveal">
+            <div class="why-num">🚫</div>
+            <div class="why-item-text">
+              <h4>Reklam Karmaşası Yok</h4>
+              <p>Odağınızı dağıtan reklamlar yok. Sadece siz ve finansal verileriniz.</p>
+            </div>
+          </div>
+          <div class="why-item reveal">
+            <div class="why-num">📱</div>
+            <div class="why-item-text">
+              <h4>Tek Ekran Mantığı</h4>
+              <p>Her şey tek ekranda. Net varlık, bakiye, borç ve hedefler—hepsi bir arada.</p>
+            </div>
+          </div>
+          <div class="why-item reveal">
+            <div class="why-num">🔥</div>
+            <div class="why-item-text">
+              <h4>Finansal Özgürlük Odaklı</h4>
+              <p>FIRE (Finansal Bağımsızlık) hedeflerinizi takip edin. Özgürlüğünüze kalan günleri sayın.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual reveal">
+        <div class="why-visual-title">📊 Fonko Kullanıcı Analizi</div>
+
+        <div class="stat-row">
+          <div class="stat-row-header">
+            <span>Tasarruf Oranı Artışı</span>
+            <span class="stat-row-pct">+42%</span>
+          </div>
+          <div class="stat-bar-track">
+            <div class="stat-bar-fill" style="width: 84%"></div>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-row-header">
+            <span>Hedef Tamamlama</span>
+            <span class="stat-row-pct">78%</span>
+          </div>
+          <div class="stat-bar-track">
+            <div class="stat-bar-fill" style="width: 78%"></div>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-row-header">
+            <span>Borç Azaltma Başarısı</span>
+            <span class="stat-row-pct">91%</span>
+          </div>
+          <div class="stat-bar-track">
+            <div class="stat-bar-fill" style="width: 91%"></div>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-row-header">
+            <span>Günlük Kullanım Süresi</span>
+            <span class="stat-row-pct">&lt; 2 dk</span>
+          </div>
+          <div class="stat-bar-track">
+            <div class="stat-bar-fill" style="width: 25%; background: linear-gradient(90deg, var(--gold) 0%, #e8a82a 100%)"></div>
+          </div>
+        </div>
+
+        <div class="big-numbers">
+          <div class="big-num">
+            <span class="big-num-val">4.8★</span>
+            <span class="big-num-lbl">Play Store Puanı</span>
+          </div>
+          <div class="big-num">
+            <span class="big-num-val">18</span>
+            <span class="big-num-lbl">Desteklenen Dil</span>
+          </div>
+          <div class="big-num">
+            <span class="big-num-val">0</span>
+            <span class="big-num-lbl">Reklam</span>
+          </div>
+          <div class="big-num">
+            <span class="big-num-val">1dk</span>
+            <span class="big-num-lbl">Günlük Yeterli Süre</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <div class="divider"></div>
+  <section class="cta-section" id="download">
+    <div class="cta-inner">
+      <h2 class="cta-title reveal">
+        Paranı Yönet.<br>
+        <span>Geleceğini Planla.</span>
+      </h2>
+      <p class="cta-desc reveal">Finansal özgürlüğüne giden yolculuk bugün başlıyor. Ücretsiz indir, hemen başla.</p>
+      <div class="cta-btn-wrap reveal">
+        <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.fonko.fonko" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M3.18 23.76c.33.18.72.2 1.08.05L15.9 12 4.26.19C3.9.04 3.51.06 3.18.24 2.56.57 2.25 1.25 2.25 2v19.76c0 .75.31 1.43.93 1.76zM17.32 10.63 5.9 4.07l9.31 9.31-2.1 2.1 4.21-4.85zM19.75 11l-2.27-1.31-2.43 2.79 2.43 2.79 2.3-1.33c.66-.38.66-1.56-.03-1.94zM5.9 19.93l11.42-6.56-2.21-2.21L5.9 19.93z"/></svg>
+          Google Play'den İndir
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img src="images/fonko_logo.png" alt="Fonko" class="footer-logo">
+          <span class="footer-brand-name">Fonko</span>
+        </div>
+        <p class="footer-tagline">
+          Finansal özgürlüğünün anahtarı.<br>
+          Gelirini, giderini ve geleceğini tek ekranda yönet.
+        </p>
+        <a class="footer-play-btn" href="https://play.google.com/store/apps/details?id=com.fonko.fonko" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M3.18 23.76c.33.18.72.2 1.08.05L15.9 12 4.26.19C3.9.04 3.51.06 3.18.24 2.56.57 2.25 1.25 2.25 2v19.76c0 .75.31 1.43.93 1.76zM17.32 10.63 5.9 4.07l9.31 9.31-2.1 2.1 4.21-4.85zM19.75 11l-2.27-1.31-2.43 2.79 2.43 2.79 2.3-1.33c.66-.38.66-1.56-.03-1.94zM5.9 19.93l11.42-6.56-2.21-2.21L5.9 19.93z"/></svg>
+          Google Play'den İndir
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Özellikler</h4>
+        <ul class="footer-links">
+          <li><a href="#features">Gelir & Gider Takibi</a></li>
+          <li><a href="#features">Borç Yönetimi</a></li>
+          <li><a href="#features">Finansal Hedefler</a></li>
+          <li><a href="#features">Net Varlık Analizi</a></li>
+          <li><a href="#features">Gelecek Projeksiyon</a></li>
+          <li><a href="#features">Akıllı Bildirimler</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>İletişim</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:info@fonko.app">info@fonko.app</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.fonko.fonko" target="_blank" rel="noopener">Google Play</a></li>
+          <li><a href="#">Gizlilik Politikası</a></li>
+          <li><a href="#">Kullanım Koşulları</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Fonko. Tüm hakları saklıdır.</span>
+      <span>Finansal Özgürlüğünün Anahtarı 🗝️</span>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    /* ===== Phone screen rotator ===== */
+    (function() {
+      const imgs = document.querySelectorAll('.screen-img');
+      const dotsWrap = document.getElementById('screenDots');
+      let current = 0;
+      let timer = null;
+
+      // Build dots
+      imgs.forEach((_, i) => {
+        const d = document.createElement('div');
+        d.className = 'screen-dot' + (i === 0 ? ' active' : '');
+        d.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(d);
+      });
+      const dots = dotsWrap.querySelectorAll('.screen-dot');
+
+      function goTo(idx) {
+        imgs[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (idx + imgs.length) % imgs.length;
+        imgs[current].classList.add('active');
+        dots[current].classList.add('active');
+        resetTimer();
+      }
+
+      function next() { goTo(current + 1); }
+
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(next, 3500);
+      }
+
+      resetTimer();
+    })();
+
+    /* ===== Scroll reveal ===== */
+    (function() {
+      const items = document.querySelectorAll('.reveal');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(item => obs.observe(item));
+    })();
+
+    /* ===== Nav scroll effect ===== */
+    (function() {
+      const nav = document.querySelector('nav');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          nav.style.background = 'rgba(7,14,12,0.92)';
+        } else {
+          nav.style.background = 'rgba(7,14,12,0.72)';
+        }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
