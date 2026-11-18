@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Fonko: Budget & Expense Tracker</title>
+  <meta name="description" content="Privacy Policy for Fonko: Budget & Expense Tracker. Learn how your data is stored locally and securely.">
+  <link rel="icon" href="images/fonko_logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== DESIGN TOKENS (Match Fonko Design System) ========== */
+    :root {
+      --bg:        #070e0c;
+      --bg2:       #0b1a16;
+      --bg3:       #0f2219;
+      --surface:   #122319;
+      --surface2:  #172c20;
+      --surface3:  #1d3829;
+      --border:    rgba(44,210,130,0.12);
+      --border-light: rgba(44,210,130,0.22);
+      --teal:      #1aab76;
+      --teal-b:    #14c97e;
+      --teal-glow: rgba(26,171,118,0.28);
+      --gold:      #f5be42;
+      --gold-glow: rgba(245,190,66,0.22);
+      --cream:     #e8f0ec;
+      --muted:     rgba(232,240,236,0.65);
+      --muted-dark: rgba(232,240,236,0.40);
+      --radius-xl: 32px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 8px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--cream);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* Ambient glow */
+    .glow-bg {
+      position: fixed;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 1000px; height: 500px;
+      background: radial-gradient(circle, rgba(26,171,118,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ========== NAVBAR ========== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      background: rgba(7,14,12,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--surface2);
+      padding: 4px;
+      object-fit: contain;
+    }
+    .nav-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--cream);
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover { color: var(--cream); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 50px;
+      padding: 9px 20px;
+      text-decoration: none;
+      transition: all 0.22s ease;
+      box-shadow: 0 0 20px var(--teal-glow);
+    }
+    .nav-cta:hover {
+      background: var(--teal-b);
+      box-shadow: 0 0 30px var(--teal-glow);
+      transform: translateY(-1px);
+    }
+
+    /* ========== POLICY CONTAINER ========== */
+    .policy-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 110px auto 80px;
+      padding: 0 24px;
+    }
+
+    /* Breadcrumb / Back button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--teal-b);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 24px;
+      transition: transform 0.2s ease;
+    }
+    .back-btn:hover {
+      transform: translateX(-4px);
+    }
+
+    /* Policy Navigation Tabs */
+    .policy-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+      background: rgba(18,35,25,0.6);
+      padding: 6px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      width: fit-content;
+    }
+    .policy-tab {
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .policy-tab:hover {
+      color: var(--cream);
+    }
+    .policy-tab.active {
+      background: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 0 16px var(--teal-glow);
+    }
+
+    /* Header */
+    .policy-header {
+      margin-bottom: 40px;
+    }
+    .policy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(26,171,118,0.12);
+      border: 1px solid rgba(26,171,118,0.3);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--teal-b);
+      margin-bottom: 16px;
+    }
+    .policy-title {
+      font-size: clamp(32px, 4.5vw, 46px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+    .policy-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .policy-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Content Cards */
+    .content-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(16px);
+    }
+    @media (max-width: 640px) {
+      .content-card { padding: 24px 20px; }
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-top: 28px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2:first-of-type { margin-top: 0; }
+    h2 .section-num {
+      color: var(--teal-b);
+      font-size: 18px;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--teal-b);
+      margin-top: 22px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: rgba(232,240,236,0.85);
+      font-size: 15px;
+      margin-bottom: 16px;
+      line-height: 1.75;
+    }
+
+    ul, ol {
+      margin: 10px 0 18px 24px;
+      color: rgba(232,240,236,0.85);
+      font-size: 15px;
+    }
+    li {
+      margin-bottom: 8px;
+      line-height: 1.65;
+    }
+
+    /* Highlight box / Callout */
+    .callout {
+      background: rgba(26,171,118,0.08);
+      border: 1px solid rgba(26,171,118,0.28);
+      border-left: 4px solid var(--teal-b);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+    .callout.warning {
+      background: rgba(245,190,66,0.08);
+      border-color: rgba(245,190,66,0.3);
+      border-left: 4px solid var(--gold);
+    }
+    .callout-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--teal-b);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .callout.warning .callout-title {
+      color: var(--gold);
+    }
+    .callout p {
+      margin-bottom: 0;
+      color: var(--cream);
+      font-size: 14.5px;
+    }
+
+    /* Responsive Tables */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      margin: 20px 0 28px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+      background: var(--surface2);
+    }
+    thead {
+      background: rgba(18,35,25,0.9);
+      border-bottom: 1px solid var(--border-light);
+    }
+    th {
+      padding: 14px 18px;
+      font-weight: 700;
+      color: var(--teal-b);
+      white-space: nowrap;
+    }
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(44,210,130,0.08);
+      color: rgba(232,240,236,0.85);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td {
+      background: rgba(26,171,118,0.04);
+    }
+
+    a {
+      color: var(--teal-b);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      color: var(--gold);
+    }
+
+    /* Contact box */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(26,171,118,0.12) 0%, rgba(18,35,25,0.8) 100%);
+      border: 1px solid rgba(26,171,118,0.3);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      margin-top: 36px;
+      text-align: center;
+    }
+    .contact-card h3 {
+      color: var(--cream);
+      font-size: 20px;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    .contact-email {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--teal-b);
+      margin: 10px 0 16px;
+      text-decoration: none;
+    }
+    .contact-email:hover { text-decoration: underline; }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #040907;
+      border-top: 1px solid var(--border);
+      padding: 60px 5% 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 900px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+    .footer-brand h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 320px;
+      margin-bottom: 20px;
+    }
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover {
+      color: var(--teal-b);
+    }
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(44,210,130,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-bg"></div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <img src="images/fonko_logo.png" alt="Fonko Logo" class="nav-logo">
+      <span class="nav-name">Fonko</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Ana Sayfa</a>
+      <a href="https://play.google.com/store/apps/details?id=com.fonko.fonko" target="_blank" rel="noopener" class="nav-cta">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M3.18 23.76c.33.18.72.2 1.08.05L15.9 12 4.26.19C3.9.04 3.51.06 3.18.24 2.56.57 2.25 1.25 2.25 2v19.76c0 .75.31 1.43.93 1.76zM17.32 10.63 5.9 4.07l9.31 9.31-2.1 2.1 4.21-4.85zM19.75 11l-2.27-1.31-2.43 2.79 2.43 2.79 2.3-1.33c.66-.38.66-1.56-.03-1.94zM5.9 19.93l11.42-6.56-2.21-2.21L5.9 19.93z"/></svg>
+        İndir
+      </a>
+    </div>
+  </nav>
+
+  <!-- MAIN WRAPPER -->
+  <main class="policy-wrapper">
+    <a href="index.html" class="back-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Ana Sayfaya Dön
+    </a>
+
+    <!-- Policy Tabs -->
+    <div class="policy-tabs">
+      <a href="privacy-policy.html" class="policy-tab active">Gizlilik Politikası (Privacy)</a>
+      <a href="terms-of-service.html" class="policy-tab">Kullanım Koşulları (Terms)</a>
+      <a href="data-deletion.html" class="policy-tab">Veri Silme (Data Deletion)</a>
+    </div>
+
+    <!-- Header -->
+    <header class="policy-header">
+      <div class="policy-badge">Google Play Official Policy</div>
+      <h1 class="policy-title">Privacy Policy</h1>
+      <div class="policy-meta">
+        <span><strong>App:</strong> Fonko: Budget & Expense Tracker</span>
+        <span>•</span>
+        <span><strong>Last updated:</strong> July 8, 2026</span>
+      </div>
+    </header>
+
+    <!-- Quick Summary Callout -->
+    <div class="callout">
+      <div class="callout-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        Quick Summary
+      </div>
+      <p>
+        Fonko stores all your financial data <strong>exclusively on your own device</strong>. No personal financial data is ever sent to our servers. We use third-party services like Google AdMob and RevenueCat to serve ads and verify purchases. You may optionally share a screenshot via the feedback form; this image is only sent to our support team.
+      </p>
+    </div>
+
+    <!-- Content Card -->
+    <article class="content-card">
+      <h2><span class="section-num">1.</span> What Application Does This Policy Cover?</h2>
+      <p>
+        This Privacy Policy covers the mobile application <strong>Fonko: Budget & Expense Tracker</strong> (the "App"). The App is published through the Google Play Store and is provided by an individual developer.
+      </p>
+
+      <h2><span class="section-num">2.</span> Data We Collect and How We Use It</h2>
+
+      <h3>2.1 Data Stored on Your Device (Not Sent to Servers)</h3>
+      <p>For the App to function, the following data is securely stored locally on your device in encrypted form:</p>
+      <ul>
+        <li>Income, expense, and budget transactions (amount, date, category, description)</li>
+        <li>Credit card and debt logs (rates, limits, payment dates)</li>
+        <li>Saving goals (goal name, amount, duration)</li>
+        <li>Investment portfolio details (asset type, quantity, purchase price)</li>
+        <li>User profile settings (nickname, payday, theme preferences)</li>
+        <li>Notification preferences and schedules</li>
+        <li>Fonko Points (FP) balance — stored encrypted</li>
+      </ul>
+      <p><strong>This data is never transmitted to Fonko servers, cloud storage, or third parties.</strong></p>
+
+      <h3>2.2 Feedback Form and Screenshots</h3>
+      <p>When you send a message through the "Contact Us" (Feedback) screen in the App, the following information is securely delivered to our support team:</p>
+      <ul>
+        <li>The message text you have written</li>
+        <li>Feedback category (e.g., Suggestion, Bug Report)</li>
+        <li>Device model and OS version (e.g., Samsung Galaxy S24, Android 14)</li>
+        <li>Anonymous support ID (USR-XXXXXXXX) — to assist with purchase matching</li>
+        <li>Optional: A single screenshot or image, only if you explicitly choose to attach it</li>
+      </ul>
+
+      <div class="callout warning">
+        <div class="callout-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Important Notice on Attachments
+        </div>
+        <p>
+          Sharing a screenshot is entirely optional. No image is sent automatically; it is only transmitted if you tap the "Add Photo" button and grant permission. Submitted images are used strictly for technical support purposes and are never shared with third parties.
+        </p>
+      </div>
+
+      <p>
+        Feedback messages are relayed to our support team using the Telegram Bot API strictly as a one-way notification channel. This means your message is delivered to our team, but the App does not receive or display any reply, and no two-way messaging or conversation takes place through Telegram. If our team needs to follow up with you, we will do so via the email address you provide, if any. To prevent abuse, a maximum of 3 messages can be sent per day.
+      </p>
+
+      <h3>2.3 Backups (Completely Optional)</h3>
+      <p>
+        User-initiated <code>.fonko</code> backups are saved only to your device or shared with an app of your choosing (e.g., email, Google Drive). The backup file is temporarily held in a cache directory before being deleted. Fonko cannot read this file remotely.
+      </p>
+
+      <h3>2.4 PDF / Bank Statement Parsing</h3>
+      <p>
+        Any PDF files you choose for the bank statement parsing feature are processed entirely in the device's main memory; OCR results are not sent to any server. The PDF file is immediately destroyed from memory once the App is closed.
+      </p>
+
+      <h2><span class="section-num">3.</span> Third-Party Services and Data Sharing</h2>
+      <p>
+        The App utilizes the following third-party SDKs. These services may process data under their own respective privacy policies:
+      </p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Purpose</th>
+              <th>Data Collected</th>
+              <th>Policy Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Google AdMob</strong></td>
+              <td>Serving rewarded video ads (to earn FP)</td>
+              <td>Anonymous advertising ID, approximate location, and device details for ad bidding</td>
+              <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></td>
+            </tr>
+            <tr>
+              <td><strong>RevenueCat</strong></td>
+              <td>Verifying Premium / Lifetime purchases</td>
+              <td>Purchase history, anonymous user ID, device type. Payment details are handled by Google Play, not RevenueCat.</td>
+              <td><a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a></td>
+            </tr>
+            <tr>
+              <td><strong>Firebase (Google)</strong></td>
+              <td>App authentication structure (configuration)</td>
+              <td>App instance ID. No user accounts are created and no personal data is collected.</td>
+              <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy Policy</a></td>
+            </tr>
+            <tr>
+              <td><strong>Telegram Bot API</strong></td>
+              <td>One-way delivery of user feedback messages to the support team</td>
+              <td>Message text, device details, anonymous support ID, and optional user-attached screenshot.</td>
+              <td><a href="https://telegram.org/privacy" target="_blank" rel="noopener">Telegram Privacy Policy</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2><span class="section-num">4.</span> Requested Device Permissions</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Why Is It Needed?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>INTERNET</code></td>
+              <td>Required for ad delivery (AdMob) and purchase verification (RevenueCat).</td>
+            </tr>
+            <tr>
+              <td><code>POST_NOTIFICATIONS</code></td>
+              <td>To send budget overruns, bill reminders, and goal alerts (Android 13+).</td>
+            </tr>
+            <tr>
+              <td><code>SCHEDULE_EXACT_ALARM</code></td>
+              <td>For precise, time-sensitive alerts (e.g., payday reminders).</td>
+            </tr>
+            <tr>
+              <td><code>RECEIVE_BOOT_COMPLETED</code></td>
+              <td>To reschedule localized alarms after the device reboots.</td>
+            </tr>
+            <tr>
+              <td><code>VIBRATE</code></td>
+              <td>For notification, interaction, and haptic feedback.</td>
+            </tr>
+            <tr>
+              <td><code>ACCESS_NETWORK_STATE</code></td>
+              <td>Added by the Ads SDK to verify network connectivity.</td>
+            </tr>
+            <tr>
+              <td><code>READ_MEDIA_IMAGES</code> (Android 13+)</td>
+              <td>Gallery access to optionally attach a screenshot in the feedback form. Triggered only if user taps "Add Photo".</td>
+            </tr>
+            <tr>
+              <td><code>READ_EXTERNAL_STORAGE</code> (Android ≤12)</td>
+              <td>Gallery access for Android 12 and below (same purpose). Unused on Android 13+.</td>
+            </tr>
+            <tr>
+              <td><code>AD_ID</code></td>
+              <td>To serve ads. Ignored if you opt out of ad tracking in Android settings.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The App does not request permission for the microphone, GPS location, contacts, or global file system writing. The camera permission is only managed by the OS if you explicitly select the "Take Photo" option in the feedback form.
+      </p>
+
+      <h2><span class="section-num">5.</span> Advertising ID and Personalization</h2>
+      <p>
+        Google AdMob may utilize your Google Advertising ID (GAID) to display rewarded ads. You can opt out of personalized ads at any time by navigating to your device settings and enabling <em>"Opt out of Ads Personalization"</em>.
+      </p>
+      <p>
+        Fonko uses ad revenue to reward free users with FP (Fonko Points); we never sell ad data or user information to third parties.
+      </p>
+
+      <h2><span class="section-num">6.</span> Children's Privacy</h2>
+      <p>
+        Fonko is not intended for users under the age of 13. We do not knowingly collect personal data from anyone under 13. If you believe this has occurred, please consult us immediately.
+      </p>
+
+      <h2><span class="section-num">7.</span> Data Security</h2>
+      <p>The App's security architecture encompasses:</p>
+      <ul>
+        <li><strong>Encrypted local storage:</strong> The FP balance and sensitive preferences are encrypted using <code>flutter_secure_storage</code> (Android Keystore / iOS Keychain).</li>
+        <li><strong>HMAC validation:</strong> Change protection is applied to licensing and local balance data.</li>
+        <li><strong>Time validation:</strong> NTP-based checks prevent reverse device clock cheating.</li>
+        <li><strong>Root/Jailbreak detection:</strong> Sensitive app features are restricted on compromised devices.</li>
+        <li><strong>App privacy overlay:</strong> A background security lock hides your screen content when you leave the app, ensuring financial data is not visible in your device's recent apps switcher.</li>
+      </ul>
+
+      <h2><span class="section-num">8.</span> Your Data Rights</h2>
+      <p>You can execute the following actions at any time via the App's Settings menu:</p>
+      <ul>
+        <li><strong>Erase all data:</strong> Settings → Data Management → Delete All Data (See our <a href="data-deletion.html">Data Deletion Instructions</a>).</li>
+        <li><strong>Export a backup:</strong> Settings → Create Backup → Save to Device or Share.</li>
+        <li><strong>Uninstalling the App:</strong> Deleting the app immediately destroys all local data stored on your device.</li>
+      </ul>
+
+      <h2><span class="section-num">9.</span> Changes to This Privacy Policy</h2>
+      <p>
+        We may occasionally update this policy. We will notify you of any significant alterations via an in-app notice or via the Google Play store listing. We recommend checking the date at the top of this document to see when the policy was last revised.
+      </p>
+
+      <h2><span class="section-num">10.</span> Compliance & Contact Us</h2>
+      <p>
+        This privacy policy has been prepared with the requirements of the CCPA, GDPR (General Data Protection Regulation), and other applicable local privacy laws in mind.
+      </p>
+
+      <div class="contact-card">
+        <h3>Questions or Feedback?</h3>
+        <p>If you have any questions regarding this Privacy Policy, please reach out to us:</p>
+        <a href="mailto:mrtayyan@gmail.com" class="contact-email">mrtayyan@gmail.com</a>
+        <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 0;">Fonko: Budget & Expense Tracker</p>
+      </div>
+    </article>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>Fonko</h3>
+        <p>Finansal Özgürlüğünün Anahtarı. Gelirini, giderini ve geleceğini tek ekranda yönet.</p>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.fonko.fonko" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M3.18 23.76c.33.18.72.2 1.08.05L15.9 12 4.26.19C3.9.04 3.51.06 3.18.24 2.56.57 2.25 1.25 2.25 2v19.76c0 .75.31 1.43.93 1.76zM17.32 10.63 5.9 4.07l9.31 9.31-2.1 2.1 4.21-4.85zM19.75 11l-2.27-1.31-2.43 2.79 2.43 2.79 2.3-1.33c.66-.38.66-1.56-.03-1.94zM5.9 19.93l11.42-6.56-2.21-2.21L5.9 19.93z"/></svg>
+          Google Play'de Gör
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigasyon</h4>
+        <ul class="footer-links">
+          <li><a href="index.html#features">Özellikler</a></li>
+          <li><a href="index.html#screens">Ekranlar</a></li>
+          <li><a href="index.html">Ana Sayfa</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Yasal & Politikalar</h4>
+        <ul class="footer-links">
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-of-service.html">Terms of Service</a></li>
+          <li><a href="data-deletion.html">Data Deletion</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>İletişim</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:mrtayyan@gmail.com">mrtayyan@gmail.com</a></li>
+          <li><a href="mailto:info@fonko.app">info@fonko.app</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.fonko.fonko" target="_blank" rel="noopener">Google Play</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Fonko. All rights reserved.</span>
+      <span>This document is for informational purposes only.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -699,8 +699,8 @@
     }
     .footer-inner {
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 48px;
+      grid-template-columns: 1.4fr 1fr 1.1fr 1fr;
+      gap: 40px;
       max-width: 1200px;
       margin: 0 auto;
     }
@@ -815,7 +815,7 @@
       .hero-actions { justify-content: center; }
       .hero-stats { justify-content: center; }
       .why-grid { grid-template-columns: 1fr; }
-      .footer-inner { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
       .phone-mockup-wrap { width: 240px; }
       .phone-frame { width: 220px; }
       .badge-left, .badge-right { display: none; }
@@ -827,6 +827,7 @@
       .nav-cta span { display: none; }
       .section, .why-section, .cta-section { padding: 70px 5%; }
       .feature-card { padding: 28px 24px; }
+      .footer-inner { grid-template-columns: 1fr; }
     }
 
     /* ========== SCROLLBAR ========== */
@@ -1168,12 +1169,20 @@
       </div>
 
       <div class="footer-col">
+        <h4>Yasal & Politikalar</h4>
+        <ul class="footer-links">
+          <li><a href="privacy-policy.html">Gizlilik Politikası (Privacy)</a></li>
+          <li><a href="terms-of-service.html">Kullanım Koşulları (Terms)</a></li>
+          <li><a href="data-deletion.html">Veri Silme (Data Deletion)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
         <h4>İletişim</h4>
         <ul class="footer-links">
           <li><a href="mailto:info@fonko.app">info@fonko.app</a></li>
+          <li><a href="mailto:mrtayyan@gmail.com">mrtayyan@gmail.com</a></li>
           <li><a href="https://play.google.com/store/apps/details?id=com.fonko.fonko" target="_blank" rel="noopener">Google Play</a></li>
-          <li><a href="#">Gizlilik Politikası</a></li>
-          <li><a href="#">Kullanım Koşulları</a></li>
         </ul>
       </div>
     </div>
